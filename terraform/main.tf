@@ -6,6 +6,14 @@ terraform {
     }
   }
   required_version = ">= 1.3.0"
+
+  backend "s3" {
+    bucket         = "rust-smarthome-tfstate"
+    key            = "terraform.tfstate"
+    region         = "eu-central-1"
+    encrypt        = true
+    dynamodb_table = "rust-smarthome-tflock"
+  }
 }
 
 provider "aws" {
