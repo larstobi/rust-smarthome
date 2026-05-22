@@ -1,0 +1,12 @@
+[workspace]
+members = [
+    "lambdas/temperature-ingest",
+]
+resolver = "2"
+
+[profile.release]
+# Optimise for small binary size — important for Lambda cold starts
+opt-level = "z"
+lto = true
+codegen-units = 1
+strip = true

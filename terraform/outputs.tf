@@ -28,3 +28,18 @@ output "ssh_key_id" {
   description = "SSH key ID to use in ~/.ssh/config for CodeCommit"
   value       = aws_iam_user_ssh_key.terraform_admin.ssh_public_key_id
 }
+
+output "temperature_ingest_lambda_arn" {
+  description = "ARN of the temperature-ingest Lambda function"
+  value       = aws_lambda_function.temperature_ingest.arn
+}
+
+output "dynamodb_temperatures_table" {
+  description = "DynamoDB table name for temperature readings"
+  value       = aws_dynamodb_table.temperatures.name
+}
+
+output "iot_topic_pattern" {
+  description = "MQTT topic pattern sensors should publish to"
+  value       = "smarthome/sensors/<room>/temperature"
+}

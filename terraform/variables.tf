@@ -15,3 +15,9 @@ variable "repo_name" {
   type        = string
   default     = "rust-smarthome"
 }
+
+variable "temperature_ingest_zip" {
+  description = "Path to the compiled Lambda zip for temperature-ingest (bootstrap binary)"
+  type        = string
+  default     = "../target/lambda/temperature-ingest/bootstrap.zip"
+}

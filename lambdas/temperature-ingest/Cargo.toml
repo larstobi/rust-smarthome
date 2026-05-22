@@ -1,0 +1,33 @@
+[package]
+name = "temperature-ingest"
+version = "0.1.0"
+edition = "2021"
+
+# Lambda functions must produce a binary named "bootstrap"
+[[bin]]
+name = "bootstrap"
+path = "src/main.rs"
+
+[dependencies]
+# AWS Lambda runtime for Rust
+lambda_runtime = "0.13"
+
+# AWS SDK for DynamoDB
+aws-config = { version = "1", features = ["behavior-version-latest"] }
+aws-sdk-dynamodb = "1"
+
+# Serialization
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+# Async runtime
+tokio = { version = "1", features = ["full"] }
+
+# Logging
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+# Error handling
+anyhow = "1"
+thiserror = "2"
+
